@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CRYPTO CATALYST — Memecoin Recap 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #030a05;
+      --bg2: #060f08;
+      --bg3: #0a1a0d;
+      --green: #00ff88;
+      --green2: #00cc66;
+      --green3: #004d22;
+      --red: #ff3d5a;
+      --gold: #f0a500;
+      --text: #e0f0e8;
+      --muted: #4d7a5a;
+      --border: rgba(0,255,136,0.08);
+      --card: rgba(6,15,8,0.9);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* SCAN LINE */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,255,136,0.012) 2px,
+        rgba(0,255,136,0.012) 4px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* GRID BG */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,136,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,136,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ORBS */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+      animation: float 10s ease-in-out infinite;
+    }
+    .orb-1 { width: 600px; height: 600px; background: rgba(0,255,136,0.05); top: -200px; right: -100px; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(0,200,100,0.04); bottom: 10%; left: -100px; animation-delay: -5s; }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-40px) scale(1.05); }
+    }
+
+    .wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(3,10,5,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--green); letter-spacing: 2px; }
+    .nav-brand span { color: var(--text); }
+    .nav-tag { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; }
+    .nav-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; display: inline-block; margin-right: 6px; animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    /* HERO */
+    header { padding: 70px 20px 50px; text-align: center; position: relative; z-index: 1; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,255,136,0.08);
+      border: 1px solid rgba(0,255,136,0.25);
+      border-radius: 999px; padding: 6px 18px;
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      color: var(--green); letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    h1.hero {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 8vw, 100px);
+      line-height: 0.92;
+      letter-spacing: 3px;
+      color: var(--text);
+      animation: fadeUp 0.5s 0.1s ease both;
+      word-break: keep-all;
+      overflow-wrap: normal;
+    }
+    h1.hero .g { color: var(--green); text-shadow: 0 0 40px rgba(0,255,136,0.4); }
+
+    .hero-sub {
+      font-size: 14px; color: var(--muted);
+      margin-top: 16px; letter-spacing: 1px;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+    .hero-sub strong { color: var(--text); }
+
+    /* STATS GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 40px 0 60px;
+      animation: fadeUp 0.5s 0.3s ease both;
+    }
+    .stat-box {
+      background: var(--card);
+      padding: 22px 12px;
+      text-align: center;
+      transition: background 0.3s;
+      min-width: 0;
+    }
+    .stat-box:hover { background: rgba(0,255,136,0.05); }
+    .stat-box .val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(24px, 4vw, 40px);
+      line-height: 1; margin-bottom: 4px;
+    }
+    .stat-box .lbl { font-size: clamp(9px, 1.5vw, 11px); color: var(--muted); text-transform: uppercase; letter-spacing: 1px; line-height: 1.3; }
+    .v-green { color: var(--green); text-shadow: 0 0 20px rgba(0,255,136,0.3); }
+    .v-red { color: var(--red); }
+    .v-gold { color: var(--gold); }
+    .v-white { color: var(--text); }
+
+    /* SECTION */
+    section { margin-bottom: 64px; animation: fadeUp 0.5s ease both; }
+    .sec-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .sec-num { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--green); letter-spacing: 2px; }
+    .sec-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; }
+    .sec-line { flex: 1; height: 1px; background: var(--border); }
+
+    /* CHART CARD */
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px 20px;
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+    .chart-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+    }
+    .chart-label { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; }
+    .chart-final {
+      text-align: right;
+    }
+    .chart-final .big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px; color: var(--green);
+      text-shadow: 0 0 30px rgba(0,255,136,0.5);
+      line-height: 1;
+    }
+    .chart-final .small { font-size: 12px; color: var(--muted); }
+    .chart-final .roi { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--green); font-weight: 700; }
+
+    /* SVG CHART */
+    .chart-wrap { position: relative; width: 100%; }
+    svg.line-chart { width: 100%; height: 260px; overflow: visible; }
+
+    /* Tooltip */
+    .tooltip {
+      position: absolute;
+      background: rgba(6,15,8,0.97);
+      border: 1px solid rgba(0,255,136,0.3);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s;
+      z-index: 10;
+      min-width: 130px;
+    }
+    .tooltip.show { opacity: 1; }
+    .tooltip .t-name { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 12px; color: var(--green); }
+    .tooltip .t-pnl { font-size: 13px; font-weight: 700; }
+    .tooltip .t-cum { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* START/END labels */
+    .chart-endpoints {
+      display: flex; justify-content: space-between;
+      margin-top: 6px; padding: 0 4px;
+      font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted);
+    }
+    .chart-endpoints .end-val { color: var(--green); font-weight: 700; }
+
+    /* TRADE LIST */
+    .trade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .trade-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.01);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .trade-item:hover { background: rgba(0,255,136,0.04); border-color: rgba(0,255,136,0.15); }
+    .trade-item.win { border-left: 2px solid var(--green2); }
+    .trade-item.loss { border-left: 2px solid var(--red); }
+    .t-icon { font-size: 14px; flex-shrink: 0; }
+    .t-name { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 11px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .t-pct {
+      font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .win .t-pct { color: var(--green); }
+    .loss .t-pct { color: var(--red); }
+
+    /* TOP PERFORMERS */
+    .top-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .top-card {
+      background: var(--card);
+      border: 1px solid rgba(0,255,136,0.12);
+      border-radius: 14px; padding: 18px 16px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .top-card:hover { transform: translateY(-3px); border-color: rgba(0,255,136,0.3); }
+    .top-rank { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; margin-bottom: 8px; }
+    .top-name { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--text); letter-spacing: 1px; }
+    .top-pct { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--green); text-shadow: 0 0 20px rgba(0,255,136,0.4); }
+    .top-usd { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 40px 20px 60px;
+      color: var(--muted); font-size: 12px;
+      letter-spacing: 1px; position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+    }
+    footer .brand { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--green); display: block; margin-bottom: 8px; letter-spacing: 3px; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes drawLine {
+      from { stroke-dashoffset: 3000; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-box:last-child:nth-child(odd) { grid-column: span 2; }
+      .trade-grid { grid-template-columns: 1fr; }
+      .top-grid { grid-template-columns: repeat(2, 1fr); }
+      .chart-card { padding: 18px 14px 16px; }
+      svg.line-chart { height: 200px; }
+      .chart-final .big { font-size: 32px; }
+      nav { padding: 12px 14px; }
+    }
+    @media (max-width: 400px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .trade-grid { grid-template-columns: 1fr; }
+      .top-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<nav>
+  <div class="nav-brand"><span class="nav-dot"></span>CRYPTO<span> CATALYST</span></div>
+  <div class="nav-tag">MEMECOIN RECAP 2026</div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="badge">🚀 Memecoin Trading · Recap Tahunan 2026</div>
+    <h1 class="hero">MEME<span class="g">COIN</span><br>RECAP</h1>
+    <p class="hero-sub">By <strong>Andra</strong> · CRYPTO CATALYST · Januari — Mei 2026</p>
+
+    <div class="stats-grid" style="margin-top:40px;">
+      <div class="stat-box">
+        <div class="val v-white">31</div>
+        <div class="lbl">Total Trade</div>
+      </div>
+      <div class="stat-box">
+        <div class="val v-green">21</div>
+        <div class="lbl">Total Win ✅</div>
+      </div>
+      <div class="stat-box">
+        <div class="val v-red">10</div>
+        <div class="lbl">Total Loss ❌</div>
+      </div>
+      <div class="stat-box">
+        <div class="val v-gold">67.74%</div>
+        <div class="lbl">Win Rate</div>
+      </div>
+      <div class="stat-box">
+        <div class="val v-green">+172%</div>
+        <div class="lbl">ROI Simulasi</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- CHART -->
+  <section>
+    <div class="sec-header">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Growth Portfolio</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-top">
+        <div>
+          <div class="chart-label">📈 Fixed $100/trade · 31 Trades · Jan–Mei 2026</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:6px;">Modal awal: <strong style="color:var(--text)">$100</strong> · Total diinvest: <strong style="color:var(--text)">$3,100</strong> · Profit: <strong style="color:var(--green)">+$5,346</strong></div>
+        </div>
+        <div class="chart-final">
+          <div class="chart-label">Nilai Akhir Portfolio</div>
+          <div class="big">$5,446</div>
+          <div class="roi">+172.45% ROI</div>
+          <div class="small">dari modal awal $100</div>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <svg class="line-chart" id="chart" viewBox="0 0 1000 260" preserveAspectRatio="none"></svg>
+        <div class="tooltip" id="tooltip">
+          <div class="t-name" id="tt-name"></div>
+          <div class="t-pnl" id="tt-pnl"></div>
+          <div class="t-cum" id="tt-cum"></div>
+        </div>
+      </div>
+
+      <div class="chart-endpoints">
+        <span>$100 <span style="font-size:10px;">(Start)</span></span>
+        <span class="end-val">$5,446 <span style="font-size:10px;color:var(--muted);">(Final Portfolio)</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP PERFORMERS -->
+  <section>
+    <div class="sec-header">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Top 5 Performers 🔥</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="top-grid">
+      <div class="top-card">
+        <div class="top-rank">🥇 RANK 1</div>
+        <div class="top-name">$OORA</div>
+        <div class="top-pct">+1279%</div>
+        <div class="top-usd">$100 → $1,379</div>
+      </div>
+      <div class="top-card">
+        <div class="top-rank">🥈 RANK 2</div>
+        <div class="top-name">$SHT</div>
+        <div class="top-pct">+450%</div>
+        <div class="top-usd">$100 → $550</div>
+      </div>
+      <div class="top-card">
+        <div class="top-rank">🥉 RANK 3</div>
+        <div class="top-name">$DUSK</div>
+        <div class="top-pct">+550%</div>
+        <div class="top-usd">$100 → $650</div>
+      </div>
+      <div class="top-card">
+        <div class="top-rank">🏅 RANK 4</div>
+        <div class="top-name">$SPREM</div>
+        <div class="top-pct">+550%</div>
+        <div class="top-usd">$100 → $650</div>
+      </div>
+      <div class="top-card">
+        <div class="top-rank">🏅 RANK 5</div>
+        <div class="top-name">$NEU</div>
+        <div class="top-pct">+444%</div>
+        <div class="top-usd">$100 → $544</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADE LIST -->
+  <section>
+    <div class="sec-header">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Semua Trade</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="trade-grid" id="trade-list"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">CRYPTO CATALYST</span>
+    <p>By <strong style="color:var(--text)">Andra</strong> · Memecoin Trading Recap 2026</p>
+    <p style="margin-top:8px;font-size:11px;color:var(--muted);">Simulasi menggunakan fixed $100 per trade. Bukan financial advice. Always DYOR.</p>
+  </div>
+</footer>
+
+<script>
+const trades = [
+  { name: '$42069',     pct: 370,   win: true  },
+  { name: '$OORA',      pct: 1279,  win: true  },
+  { name: '$OMAR',      pct: 51,    win: true  },
+  { name: '$SPREM',     pct: 550,   win: true  },
+  { name: '$FIH',       pct: 160,   win: true  },
+  { name: '$SOLANIUM',  pct: 75,    win: true  },
+  { name: '$PEGIONS',   pct: 70,    win: true  },
+  { name: '$SNP500',    pct: 50,    win: true  },
+  { name: '$COMOTITES', pct: -46,   win: false },
+  { name: '$TANPUPO',   pct: -44,   win: false },
+  { name: '$LOLA',      pct: 110,   win: true  },
+  { name: '$SMONKE',    pct: -35,   win: false },
+  { name: '$POKEMON',   pct: 300,   win: true  },
+  { name: '$RAM',       pct: 66,    win: true  },
+  { name: '$FKCZ',      pct: -44,   win: false },
+  { name: '$SHT',       pct: 450,   win: true  },
+  { name: '$DEW',       pct: -44,   win: false },
+  { name: '$NANOCLAW',  pct: -33,   win: false },
+  { name: '$CTO',       pct: 66,    win: true  },
+  { name: '$BOEHEMA',   pct: -38,   win: false },
+  { name: '$NORUNG',    pct: 150,   win: true  },
+  { name: '$NEU',       pct: 444,   win: true  },
+  { name: '$GENZ',      pct: -22,   win: false },
+  { name: '$BABYTROL',  pct: 400,   win: true  },
+  { name: '$RKC',       pct: 220,   win: true  },
+  { name: '$YILONH',    pct: -36,   win: false },
+  { name: '$DUSK',      pct: 550,   win: true  },
+  { name: '$DIAMOND',   pct: 200,   win: true  },
+  { name: '$CLAUFI',    pct: -33,   win: false },
+  { name: '$MC',        pct: 60,    win: true  },
+  { name: '$TOPPLES',   pct: 100,   win: true  },
+];
+
+const FIXED = 100;
+const START = 100;
+
+// Build cumulative portfolio values starting from $100
+let cumValues = [START];
+let portfolio = START;
+trades.forEach(t => {
+  const gain = FIXED * (t.pct / 100);
+  portfolio += gain;
+  cumValues.push(Math.round(portfolio * 100) / 100);
+});
+
+// Render trade list
+const list = document.getElementById('trade-list');
+trades.forEach(t => {
+  const sign = t.pct > 0 ? '+' : '';
+  list.innerHTML += `
+    <div class="trade-item ${t.win ? 'win' : 'loss'}">
+      <span class="t-icon">${t.win ? '✅' : '❌'}</span>
+      <span class="t-name">${t.name}</span>
+      <span class="t-pct">${sign}${t.pct}%</span>
+    </div>`;
+});
+
+// Draw SVG chart
+function drawChart() {
+  const svg = document.getElementById('chart');
+  const W = 1000, H = 260;
+  const PAD = { top: 20, right: 20, bottom: 30, left: 10 };
+  const chartW = W - PAD.left - PAD.right;
+  const chartH = H - PAD.top - PAD.bottom;
+
+  const minV = Math.min(...cumValues);
+  const maxV = Math.max(...cumValues);
+  const range = maxV - minV || 1;
+  const n = cumValues.length;
+
+  const xScale = i => PAD.left + (i / (n - 1)) * chartW;
+  const yScale = v => PAD.top + chartH - ((v - minV) / range) * chartH;
+
+  // Points
+  const pts = cumValues.map((v, i) => ({ x: xScale(i), y: yScale(v), v }));
+
+  // Area gradient
+  const defs = `
+    <defs>
+      <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#00ff88" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="#00ff88" stop-opacity="0.01"/>
+      </linearGradient>
+      <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#004d22"/>
+        <stop offset="40%" stop-color="#00cc66"/>
+        <stop offset="100%" stop-color="#00ff88"/>
+      </linearGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>`;
+
+  // Area path
+  const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
+  const baseY = yScale(Math.max(minV, 0));
+  const areaPath = `${linePath} L${pts[pts.length-1].x},${baseY} L${pts[0].x},${baseY} Z`;
+
+  // Baseline
+  const baseLine = minV < 0
+    ? `<line x1="${PAD.left}" y1="${yScale(0)}" x2="${W - PAD.right}" y2="${yScale(0)}" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4,4"/>`
+    : '';
+
+  // Dots (every 4th + first + last)
+  const dots = pts.map((p, i) => {
+    if (i === 0 || i === pts.length - 1 || i % 4 === 0) {
+      const isNeg = p.v < (i > 0 ? pts[i-1].v : 0);
+      return `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${isNeg ? '#ff3d5a' : '#00ff88'}" stroke="${isNeg ? '#ff3d5a' : '#00ff88'}" stroke-width="1.5" opacity="0.9" class="dot" data-idx="${i}"/>`;
+    }
+    return `<circle cx="${p.x}" cy="${p.y}" r="3" fill="transparent" stroke="transparent" class="dot" data-idx="${i}"/>`;
+  }).join('');
+
+  // Hover areas (invisible wide rects)
+  const hitAreas = pts.map((p, i) => {
+    const halfW = chartW / (n - 1) / 2;
+    return `<rect x="${p.x - halfW}" y="${PAD.top}" width="${halfW * 2}" height="${chartH}" fill="transparent" class="hit" data-idx="${i}"/>`;
+  }).join('');
+
+  // Start/end labels
+  const startLabel = `<text x="${pts[0].x}" y="${pts[0].y - 10}" fill="#4d7a5a" font-size="11" font-family="Space Mono" text-anchor="middle">$100</text>`;
+  const endLabel = `<text x="${pts[pts.length-1].x}" y="${pts[pts.length-1].y - 10}" fill="#00ff88" font-size="12" font-family="Space Mono" font-weight="700" text-anchor="end">$5,446</text>`;
+
+  svg.innerHTML = `
+    ${defs}
+    ${baseLine}
+    <path d="${areaPath}" fill="url(#areaGrad)"/>
+    <path d="${linePath}" fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" stroke-dasharray="3000" stroke-dashoffset="3000" style="animation: drawLine 2s ease forwards;"/>
+    ${dots}
+    ${startLabel}
+    ${endLabel}
+    ${hitAreas}
+  `;
+
+  // Tooltip interaction
+  const tooltip = document.getElementById('tooltip');
+  const ttName = document.getElementById('tt-name');
+  const ttPnl = document.getElementById('tt-pnl');
+  const ttCum = document.getElementById('tt-cum');
+  const chartWrap = document.querySelector('.chart-wrap');
+
+  svg.querySelectorAll('.hit').forEach(rect => {
+    rect.addEventListener('mousemove', e => {
+      const idx = parseInt(rect.getAttribute('data-idx'));
+      const t = idx === 0 ? null : trades[idx - 1];
+      const val = cumValues[idx];
+      const sign = val >= 0 ? '+' : '';
+
+      ttName.textContent = idx === 0 ? 'START' : t.name;
+      ttPnl.textContent = idx === 0 ? 'Modal awal: $100' : `Trade: ${t.pct > 0 ? '+' : ''}${t.pct}% ($${Math.abs(FIXED * t.pct / 100).toFixed(0)})`;
+      ttPnl.style.color = idx === 0 ? '#e0f0e8' : (t && t.win ? '#00ff88' : '#ff3d5a');
+      ttCum.textContent = `Portfolio: $${val.toLocaleString()}`;
+
+      const rect2 = chartWrap.getBoundingClientRect();
+      const svgRect = svg.getBoundingClientRect();
+      const scaleX = svgRect.width / W;
+      const dotX = pts[idx].x * scaleX;
+      const dotY = pts[idx].y * (svgRect.height / H);
+
+      let left = dotX + 12;
+      if (left + 150 > chartWrap.clientWidth) left = dotX - 160;
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = Math.max(0, dotY - 20) + 'px';
+      tooltip.classList.add('show');
+    });
+    rect.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+  });
+}
+
+drawChart();
+</script>
+</body>
+</html>
